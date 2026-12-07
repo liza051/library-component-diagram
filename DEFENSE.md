@@ -89,3 +89,11 @@ The UML Component Diagram describes the main architectural structure of the Libr
 The architecture assigns responsibilities for reservation processing, security, data access, loan management, and notification delivery.
 
 The specification, audit, traceability matrix, and architecture decision record document the design choices and differences found during comparison with Labs 1–4.
+
+## Commit References
+
+1. Missing authentication and authorization responsibility: `2ab7ed9` — Update layered component architecture and ADR.
+2. Notification gap in Lab 3 and correction of the component audit: `b3dc561` — Correct component audit and add traceability matrix.
+3. Separation of Reservation status and BookCopy status: `b3dc561` — Correct component audit and add traceability matrix.
+4. Architecture decision and updated specification: `2ab7ed9`.
+5. AI prompts and review decisions: `09eba27` — Document AI prompts and review decisions.
