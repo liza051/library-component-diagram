@@ -1,0 +1,72 @@
+
+flowchart TB
+    READER["Reader / Librarian"]
+
+    subgraph SYSTEM["LIBRARY RESERVATION SYSTEM"]
+        direction TB
+
+        HTTP_IN(("HTTPS Input Port"))
+
+        subgraph PRESENTATION["PRESENTATION LAYER"]
+            direction LR
+            UI["User Interface"]
+        end
+
+        subgraph API_SECURITY["API AND SECURITY LAYER"]
+            direction LR
+            API["API / Backend"]
+            AUTH["Authentication and Authorization Service"]
+        end
+
+        subgraph BUSINESS["BUSINESS LAYER"]
+            direction LR
+            CATALOG["Catalog Service"]
+            RESERVATION["Reservation Service"]
+            LOAN["Loan Service"]
+            NOTIFICATION["Notification Service"]
+        end
+
+        subgraph DATA["DATA LAYER"]
+            direction LR
+            DAO["Data Access Layer"]
+            DB[("Library Database")]
+        end
+
+        SMTP_OUT(("SMTP Output Port"))
+
+        HTTP_IN -->|"HTTPS request contract"| UI
+        UI -->|"requires: REST API"| API
+
+        API -->|"requires: Authentication API"| AUTH
+        API -->|"requires: Catalog API"| CATALOG
+        API -->|"requires: Reservation API"| RESERVATION
+        API -->|"requires: Loan API"| LOAN
+
+        AUTH -->|"requires: Data Access Interface"| DAO
+        CATALOG -->|"requires: Data Access Interface"| DAO
+        RESERVATION -->|"requires: Data Access Interface"| DAO
+        LOAN -->|"requires: Data Access Interface"| DAO
+
+        RESERVATION -->|"requires: Catalog API"| CATALOG
+        RESERVATION -->|"requires: Notification API"| NOTIFICATION
+
+        DAO -->|"requires: SQL Database Interface"| DB
+        NOTIFICATION -->|"requires: SMTP delivery contract"| SMTP_OUT
+    end
+
+    EMAIL["<<external>> Email Provider"]
+
+    READER -->|"HTTPS access"| HTTP_IN
+    SMTP_OUT -->|"SMTP protocol"| EMAIL
+
+    classDef component fill:#e8f0fe,stroke:#3367d6,color:#202124,stroke-width:1.5px
+    classDef port fill:#fff2cc,stroke:#d6a400,color:#202124,stroke-width:2px
+    classDef database fill:#e6f4ea,stroke:#188038,color:#202124,stroke-width:1.5px
+    classDef external fill:#fce8e6,stroke:#c5221f,color:#202124,stroke-width:1.5px
+    classDef actor fill:#f3e8fd,stroke:#8430ce,color:#202124,stroke-width:1.5px
+
+    class UI,API,AUTH,CATALOG,RESERVATION,LOAN,NOTIFICATION,DAO component
+    class HTTP_IN,SMTP_OUT port
+    class DB database
+    class EMAIL external
+    class READER actor
