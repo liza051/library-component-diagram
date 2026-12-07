@@ -1,48 +1,91 @@
+
 # Defense — Library Reservation System Component Diagram
 
 ## 1. Intent and Acceptance Criteria
 
 The purpose of this laboratory work is to describe the software architecture of the Library Reservation System using a UML Component Diagram.
 
-The diagram represents the main software components, their responsibilities, provided and required interfaces, dependencies, system boundary, and external integrations.
+The diagram represents the system components, their responsibilities, interfaces, dependencies, system boundary, and external integrations.
 
-The model is considered complete if all required architectural elements are represented and the component relationships are consistent with the project specification and previous laboratory models.
+The model is accepted when:
+
+- All main components have clearly defined responsibilities.
+- Component dependencies are labeled with interface contracts.
+- Security responsibilities from NFR-03 and NFR-04 are represented.
+- Incoming HTTPS and outgoing SMTP communication are shown at the system boundary.
+- The external Email Provider is marked with the <<external>> stereotype.
+- Components are traceable to the previous laboratory models.
+- The diagram is consistent with the specification, audit, and architecture decision record.
 
 ## 2. Main Components
 
-The component diagram includes the following elements:
+The component diagram contains four architectural layers:
 
+### Presentation Layer
 - **User Interface** — provides interaction for Readers and Librarians.
-- **API / Backend** — receives requests from the user interface and routes them to business services.
-- **Catalog Service** — provides book, author, category, and book copy information.
-- **Reservation Service** — processes reservation requests and coordinates reservation operations.
-- **Loan Service** — manages book loans and returns.
-- **Notification Service** — initiates the delivery of reservation confirmation notifications.
+
+### API and Security Layer
+- **API / Backend** — receives requests and routes them to business services.
+- **Authentication and Authorization Service** — verifies user authentication and checks whether the user has the required role.
+
+### Business Layer
+- **Catalog Service** — provides book, author, category, and physical copy information.
+- **Reservation Service** — checks copy availability, creates reservations, and coordinates copy status updates.
+- **Loan Service** — represents loan and return management responsibilities.
+- **Notification Service** — initiates reservation confirmation delivery.
+
+### Data Layer
 - **Data Access Layer** — provides controlled access to stored information.
 - **Library Database** — stores the system's library data.
-- **External Email Provider** — delivers confirmation emails outside the system boundary.
+
+The Notification Service communicates with the external Email Provider through the SMTP delivery contract.
 
 ## 3. Top-3 Discrepancies and Resolutions
 
-1. **Data entities and software components:** The ER model describes data entities, while the component diagram describes software modules. The Data Access Layer and Library Database clarify how software components access and store the data.
+1. **Missing security responsibility:** Lab 2 defines NFR-03 and NFR-04, but the original component diagram did not contain an authentication and authorization component. Authentication and Authorization Service was added and connected to the API / Backend and Data Access Layer.
 
-2. **Reservation logic distribution:** Previous models describe reservation behavior but do not define the complete software architecture. The API / Backend handles incoming requests, while the Reservation Service manages reservation business logic.
+2. **Notification is absent from Lab 3 sequence diagrams:** Lab 3 does not include NotificationService as a participant, while Lab 4 activity diagram describes sending a confirmation message. The component architecture includes Notification Service based on Lab 4 and explicitly documents this difference. The previous sequence diagrams remain unchanged.
 
-3. **Notification delivery:** The Activity Diagram describes sending a confirmation message but does not specify the external delivery mechanism. The Notification Service initiates notification delivery through the Email Delivery Interface provided by the External Email Provider.
+3. **Reservation and BookCopy statuses were not distinguished:** Lab 3 creates a Reservation with status Active, while Lab 4 updates the BookCopy status to reserved. The architecture now distinguishes Reservation.status from BookCopy.copy_status and assigns their coordination to Reservation Service.
 
 ## 4. Consistency with Previous Laboratory Work
 
-The component diagram was reviewed against the previous laboratory models:
+- **Lab 1 — ER Data Model:** the database stores Reader, Author, Category, Book, BookCopy, Reservation, Loan, and Librarian entities.
+- **Lab 2 — Requirements and Use Cases:** Reservation Service supports UC-01. Authentication and Authorization Service addresses NFR-03 and NFR-04.
+- **Lab 3 — Sequence Diagrams:** Reservation Service represents the interactions for checking availability and creating an active reservation. Notification Service is not shown in these sequence diagrams.
+- **Lab 4 — Activity Diagram:** Reservation Service coordinates reservation creation and BookCopy status updates. Notification Service handles confirmation delivery.
 
-- **Lab 1 — Domain and Data Model (ER):** the database supports the entities defined in the data model.
-- **Lab 2 — Use Case Diagram and Scenarios:** the Reservation Service supports the book copy reservation use case.
-- **Lab 3 — Sequence Diagrams:** the Reservation Service and Notification Service represent the responsibilities involved in the reservation interactions.
-- **Lab 4 — Activity Diagram:** the architecture supports availability checking, reservation creation, data updates, and confirmation notification delivery.
+Loan Service is mapped to the Loan entity and its relationships in the ER model. A separate loan workflow is not included in the reviewed reservation scenarios.
 
-The component model describes the software structure that supports the previously modeled system behavior.
+The component traceability matrix is documented in `audit/component-audit.md`.
 
-## 5. Final Result
+## 5. Key Architecture Decision
 
-The UML Component Diagram describes the main architectural structure of the Library Reservation System, including its internal components, interfaces, dependencies, system boundary, and external email integration.
+The selected architecture style is Layered Architecture (Layers).
 
-The model, specification, and audit were reviewed for consistency with the project requirements and previous laboratory work.
+The system is divided into Presentation, API and Security, Business, and Data layers.
+
+This approach separates responsibilities and makes component dependencies easier to understand.
+
+The alternatives, advantages, disadvantages, and consequences are documented in `adr/001-architecture-style.md`.
+
+## 6. Verification
+
+The following project artifacts are used to verify the result:
+
+- `model/component-diagram.mmd` — component diagram source.
+- `model/component-diagram.png` — rendered component diagram.
+- `spec.md` — architecture specification.
+- `audit/component-audit.md` — consistency audit and traceability matrix.
+- `adr/001-architecture-style.md` — architecture decision record.
+- `DEFENSE.md` — defense description and acceptance criteria.
+
+The final diagram must be checked for readable layout, labeled dependency contracts, correct system boundary, and external integration.
+
+## 7. Final Result
+
+The UML Component Diagram describes the main architectural structure of the Library Reservation System.
+
+The architecture assigns responsibilities for reservation processing, security, data access, loan management, and notification delivery.
+
+The specification, audit, traceability matrix, and architecture decision record document the design choices and differences found during comparison with Labs 1–4.
