@@ -1,51 +1,101 @@
+
 # AI Work Log
 
 ## 1. Purpose of AI Assistance
 
-AI was used as a supporting tool during the development of the Library Reservation System Component Diagram.
+AI was used as a supporting tool during the development and review of the Library Reservation System Component Diagram.
 
-The main purpose of AI assistance was to support requirements analysis, identify possible gaps, ask clarifying questions, and suggest alternative solutions.
+The purpose of AI assistance was to analyze the architecture, identify inconsistencies with previous laboratory models, and suggest improvements to the project documentation.
 
-## 2. AI-Assisted Analysis
+AI suggestions were reviewed by the student. The student remained responsible for the final architecture and all project decisions.
 
-AI was used to:
-- analyze the laboratory assignment requirements;
-- identify potentially missing components and interfaces;
-- point out unclear dependencies and architectural relationships;
-- ask questions to clarify component responsibilities;
-- suggest possible ways to represent external integrations;
-- review the consistency of the architecture with previous laboratory models;
-- identify potential discrepancies and suggest ways to resolve them.
+## 2. AI Interaction Records
 
-## 3. Student's Work and Decisions
+### Interaction 1: Review of Teacher Feedback
+
+**Student's prompt:**
+
+"Help me understand the teacher's feedback on the Component Diagram and identify what needs to be corrected."
+
+**AI response:**
+
+AI identified the main issues: missing authentication and authorization responsibilities, incorrect claims about Notification Service in Lab 3, insufficient component traceability, incomplete architecture decision documentation, and unclear interface contracts.
+
+**Student's comment (self-authored):**
+
+I reviewed the teacher's feedback and decided to correct only Lab 5 because the previous laboratory submissions had already been accepted.
+
+### Interaction 2: Review of Previous Laboratory Models
+
+**Student's prompt:**
+
+"Check the previous laboratory models to determine whether the component diagram is consistent with them."
+
+**AI response:**
+
+AI compared the ER model, requirements, use cases, sequence diagrams, and activity diagram. It identified that Reservation.status and BookCopy.copy_status are separate attributes. It also confirmed that NotificationService is present in Lab 4 but absent from the Lab 3 sequence diagrams.
+
+**Student's comment (self-authored):**
+
+I provided the contents of the previous laboratory files and checked the findings against my project. I decided not to modify Labs 1–4.
+
+### Interaction 3: Correction of the Component Audit
+
+**Student's prompt:**
+
+"Help me correct the component audit according to the teacher's comments."
+
+**AI response:**
+
+AI proposed documenting the actual discrepancies, adding a component traceability matrix, and explaining the differences between the previous models and the component architecture.
+
+**Student's comment (self-authored):**
+
+I reviewed the proposed audit and included the traceability matrix in the existing audit file instead of creating an additional folder.
+
+### Interaction 4: Architecture Decision Record
+
+**Student's prompt:**
+
+"Help me document the architecture decision comparing Layers and Modules."
+
+**AI response:**
+
+AI proposed an Architecture Decision Record comparing both alternatives, including their advantages, disadvantages, the selected architecture style, and its consequences.
+
+**Student's comment (self-authored):**
+
+I selected the layered architecture because it separates presentation, security, business logic, and data access responsibilities.
+
+### Interaction 5: Defense Documentation
+
+**Student's prompt:**
+
+"Help me update the defense document according to the teacher's feedback."
+
+**AI response:**
+
+AI proposed updating the component descriptions, the top three discrepancies, consistency with previous laboratory models, architecture decision, and verification criteria.
+
+**Student's comment (self-authored):**
+
+I reviewed the updated defense document and kept the descriptions consistent with the current component model and audit.
+
+## 3. Student's Independent Work
 
 The student independently:
-- analyzed the assignment requirements;
-- determined the architecture structure;
-- selected and described the system components;
-- created and edited the component diagram;
-- defined the system boundary, interfaces, and dependencies;
-- compared the architecture with previous laboratory models;
-- prepared the audit and project documentation;
-- evaluated AI suggestions and selected the appropriate solutions.
+- reviewed the assignment and teacher feedback;
+- provided and checked the source files from previous laboratory work;
+- evaluated the proposed architecture changes;
+- selected the layered architecture;
+- decided to preserve the previously accepted laboratory submissions;
+- reviewed and edited the project documentation;
+- checked the repository changes.
 
-All final decisions were made by the student.
+## 4. Final Evaluation of AI Assistance
 
-## 4. Role of AI
+AI was used for analytical support, documentation review, and suggestions for improving consistency.
 
-AI did not act as the source of system requirements or make final architectural decisions.
+AI did not independently determine the system requirements or make the final architecture decisions.
 
-Its role was limited to analytical support: identifying gaps, asking clarifying questions, and proposing possible solutions.
-
-The student reviewed the suggestions, decided which ones were appropriate, and remained responsible for the final result.
-
-## 5. Examples of AI-Assisted Work
-
-During this laboratory work, AI assistance was used for the following tasks:
-
-1. Reviewing the component diagram structure and checking whether the main components and interfaces were represented.
-2. Comparing the component specification with the architecture diagram and identifying missing or unclear relationships.
-3. Reviewing the audit and identifying discrepancies between the component model and previous laboratory models.
-4. Improving the documentation to clarify the responsibilities of the Notification Service and the external Email Provider.
-
-The student reviewed the suggestions and decided which changes should be included in the final model.
+The student reviewed the suggestions, selected appropriate corrections, and remained responsible for the final project artifacts.
