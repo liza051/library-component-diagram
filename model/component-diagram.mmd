@@ -1,63 +1,72 @@
 
 flowchart TB
+    READER["Reader / Librarian"]
+
     subgraph SYSTEM["LIBRARY RESERVATION SYSTEM"]
         direction TB
 
-        UI["Reader / Librarian UI"]
-        API["API / Backend"]
+        HTTP_IN(("HTTPS Input Port"))
 
-        CATALOG["Catalog Service"]
-        RESERVATION["Reservation Service"]
-        LOAN["Loan Service"]
-        NOTIFICATION["Notification Service"]
+        subgraph PRESENTATION["PRESENTATION LAYER"]
+            direction LR
+            UI["User Interface"]
+        end
 
-        DAO["Data Access Layer"]
-        DB[("Library Database")]
+        subgraph API_SECURITY["API AND SECURITY LAYER"]
+            direction LR
+            API["API / Backend"]
+            AUTH["Authentication and Authorization Service"]
+        end
 
-        I_API(("API Interface"))
-        I_CATALOG(("Catalog API"))
-        I_RESERVATION(("Reservation API"))
-        I_LOAN(("Loan API"))
-        I_NOTIFICATION(("Notification API"))
-        I_DATA(("Data Access Interface"))
-        I_DATABASE(("Database Interface"))
+        subgraph BUSINESS["BUSINESS LAYER"]
+            direction LR
+            CATALOG["Catalog Service"]
+            RESERVATION["Reservation Service"]
+            LOAN["Loan Service"]
+            NOTIFICATION["Notification Service"]
+        end
 
-        UI -.->|"Requires"| I_API
-        API ---|"Provides"| I_API
+        subgraph DATA["DATA LAYER"]
+            direction LR
+            DAO["Data Access Layer"]
+            DB[("Library Database")]
+        end
 
-        API -.->|"Requires"| I_CATALOG
-        CATALOG ---|"Provides"| I_CATALOG
+        SMTP_OUT(("SMTP Output Port"))
 
-        API -.->|"Requires"| I_RESERVATION
-        RESERVATION ---|"Provides"| I_RESERVATION
+        HTTP_IN -->|"HTTPS request contract"| UI
+        UI -->|"requires: REST API"| API
 
-        API -.->|"Requires"| I_LOAN
-        LOAN ---|"Provides"| I_LOAN
+        API -->|"requires: Authentication API"| AUTH
+        API -->|"requires: Catalog API"| CATALOG
+        API -->|"requires: Reservation API"| RESERVATION
+        API -->|"requires: Loan API"| LOAN
 
-        RESERVATION -.->|"Requires"| I_NOTIFICATION
-        NOTIFICATION ---|"Provides"| I_NOTIFICATION
+        AUTH -->|"requires: Data Access Interface"| DAO
+        CATALOG -->|"requires: Data Access Interface"| DAO
+        RESERVATION -->|"requires: Data Access Interface"| DAO
+        LOAN -->|"requires: Data Access Interface"| DAO
 
-        CATALOG -.->|"Requires"| I_DATA
-        RESERVATION -.->|"Requires"| I_DATA
-        LOAN -.->|"Requires"| I_DATA
-        DAO ---|"Provides"| I_DATA
+        RESERVATION -->|"requires: Catalog API"| CATALOG
+        RESERVATION -->|"requires: Notification API"| NOTIFICATION
 
-        DAO -.->|"Requires"| I_DATABASE
-        DB ---|"Provides"| I_DATABASE
+        DAO -->|"requires: SQL Database Interface"| DB
+        NOTIFICATION -->|"requires: SMTP delivery contract"| SMTP_OUT
     end
 
-    I_EMAIL(("Email Delivery Interface"))
-    EMAIL["External Email Provider"]
+    EMAIL["<<external>> Email Provider"]
 
-    NOTIFICATION -.->|"Requires"| I_EMAIL
-    EMAIL ---|"Provides"| I_EMAIL
+    READER -->|"HTTPS access"| HTTP_IN
+    SMTP_OUT -->|"SMTP protocol"| EMAIL
 
     classDef component fill:#e8f0fe,stroke:#3367d6,color:#202124,stroke-width:1.5px
-    classDef interface fill:#fff2cc,stroke:#d6a400,color:#202124,stroke-width:1.5px
+    classDef port fill:#fff2cc,stroke:#d6a400,color:#202124,stroke-width:2px
     classDef database fill:#e6f4ea,stroke:#188038,color:#202124,stroke-width:1.5px
     classDef external fill:#fce8e6,stroke:#c5221f,color:#202124,stroke-width:1.5px
+    classDef actor fill:#f3e8fd,stroke:#8430ce,color:#202124,stroke-width:1.5px
 
-    class UI,API,CATALOG,RESERVATION,LOAN,NOTIFICATION,DAO component
-    class I_API,I_CATALOG,I_RESERVATION,I_LOAN,I_NOTIFICATION,I_DATA,I_DATABASE,I_EMAIL interface
+    class UI,API,AUTH,CATALOG,RESERVATION,LOAN,NOTIFICATION,DAO component
+    class HTTP_IN,SMTP_OUT port
     class DB database
     class EMAIL external
+    class READER actor

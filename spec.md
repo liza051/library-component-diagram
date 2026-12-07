@@ -1,111 +1,85 @@
 
 # Specification — Library Reservation System Architecture
 
-## 1. System Intent
+## 1. Purpose and Scope
 
-The purpose of this specification is to describe the software architecture of the Library Reservation System using a UML Component Diagram.
+This specification describes the layered software architecture of the Library Reservation System using a UML Component Diagram.
 
-The architecture identifies the main software components, their responsibilities, interfaces, dependencies, database access, and external integrations.
+The system supports Readers and Librarians. It provides catalog browsing, book copy reservations, loan management, and reservation notifications.
 
-## 2. System Boundary
+## 2. Architecture and Components
 
-The Library Reservation System includes the user interface, API layer, business services, data access layer, and library database.
+The architecture uses four layers:
 
-External services are located outside the system boundary and communicate with internal components through defined interfaces.
+- **Presentation Layer:** User Interface.
+- **API and Security Layer:** API / Backend and Authentication and Authorization Service.
+- **Business Layer:** Catalog Service, Reservation Service, Loan Service, and Notification Service.
+- **Data Layer:** Data Access Layer and Library Database.
 
-## 3. Main Components and Responsibilities
+### Component Responsibilities
 
-### 3.1 User Interface
-- Provides an interface for Readers and Librarians.
-- Allows readers to browse the catalog and reserve book copies.
-- Allows librarians to manage books, copies, loans, and returns.
-- Sends requests to the API layer.
+| Component | Responsibility |
+|---|---|
+| User Interface | Provides functions for Readers and Librarians |
+| API / Backend | Receives requests and routes them to business services |
+| Authentication and Authorization Service | Verifies user authentication and checks the Librarian role |
+| Catalog Service | Provides books, authors, categories, and physical copy information |
+| Reservation Service | Checks copy availability, creates active reservations, and coordinates status updates |
+| Loan Service | Manages loans and returns |
+| Notification Service | Sends reservation confirmation requests to the external email provider |
+| Data Access Layer | Provides controlled database access |
+| Library Database | Stores Readers, Authors, Categories, Books, BookCopies, Reservations, Loans, and Librarians |
 
-### 3.2 API / Backend
-- Receives requests from the user interface.
-- Routes requests to the appropriate business services.
-- Returns responses to the user interface.
+## 3. Reservation and Security Rules
 
-### 3.3 Catalog Service
-- Retrieves book and author information.
-- Provides access to book categories.
-- Provides information about physical book copies.
+A successful reservation creates a Reservation record with status `Active`.
 
-### 3.4 Reservation Service
-- Processes book reservation requests.
-- Checks the availability of selected book copies.
-- Creates and manages reservations.
-- Coordinates reservation status updates.
+The selected BookCopy has its own status, which is updated to `reserved`. These are two separate statuses belonging to different entities.
 
-### 3.5 Loan Service
-- Manages book loans and returns.
-- Records issue dates, due dates, and return dates.
-- Updates loan information.
+Before accessing personal reservation or loan information, the system verifies that the user is authenticated.
 
-### 3.6 Notification Service
-- Sends reservation confirmation messages.
-- Communicates with an external email provider.
-- Does not require the Reader to respond to a notification.
+Librarian management functions are available only to authenticated users with the `Librarian` role.
 
-### 3.7 Data Access Layer
-- Provides controlled access to stored data.
-- Executes data retrieval and modification operations.
-- Separates business services from database implementation.
+After a successful reservation, the Reservation Service requests the Notification Service to send a confirmation message. The Reader does not need to reply.
 
-### 3.8 Library Database
-- Stores Readers, Authors, Categories, Books, and BookCopies.
-- Stores Reservations, Loans, and Librarians.
-- Maintains relationships between library entities.
+## 4. Interfaces and External Ports
 
-## 4. Interfaces
+- **HTTPS Input Port:** Receives requests from Readers and Librarians.
+- **REST API:** Connects the User Interface to the API / Backend.
+- **Authentication API:** Allows the API / Backend to verify identity and user roles.
+- **Catalog API:** Provides catalog and copy information.
+- **Reservation API:** Provides reservation operations.
+- **Loan API:** Provides loan and return operations.
+- **Notification API:** Accepts notification requests.
+- **Data Access Interface:** Connects business services to the Data Access Layer.
+- **SQL Database Interface:** Connects the Data Access Layer to the Library Database.
+- **SMTP Output Port:** Sends email requests to the external Email Provider.
 
-The architecture defines the following interfaces:
+## 5. External Integration
 
-### Provided Interfaces
-- Catalog API — provided by Catalog Service.
-- Reservation API — provided by Reservation Service.
-- Loan API — provided by Loan Service.
-- Notification API — provided by Notification Service.
-- Data Access Interface — provided by Data Access Layer.
+The Email Provider is outside the system boundary. The Notification Service communicates with it through the SMTP Output Port.
 
-### Required Interfaces
-- User Interface requires API access.
-- API / Backend requires Catalog, Reservation, and Loan services.
-- Reservation Service requires Data Access and Notification interfaces.
-- Catalog Service requires Data Access Interface.
-- Loan Service requires Data Access Interface.
-- Notification Service requires an external Email Provider.
-- Data Access Layer requires database connectivity.
+Payment and OAuth integrations are outside the current system scope.
 
-## 5. External Integrations
+## 6. Dependencies
 
-### Email Provider
-- Located outside the system boundary.
-- Receives notification requests from Notification Service.
-- Delivers reservation confirmation emails to Readers.
-- The system does not wait for the Reader to reply.
+The User Interface requires the REST API. The API / Backend requires authentication and business service interfaces. Business services require data access. The Reservation Service also requires catalog and notification interfaces. The Data Access Layer requires the SQL Database Interface.
 
-No payment or OAuth integration is included because these integrations are not required by the current system scope.
+## 7. Traceability to Previous Models
 
-## 6. Main Dependencies
+The component responsibilities are traced to the available project models:
 
-- User Interface depends on API / Backend.
-- API / Backend depends on business services.
-- Business services depend on Data Access Layer.
-- Data Access Layer depends on Library Database.
-- Notification Service depends on the external Email Provider.
+- The Library Database stores the entities defined in the ER model.
+- The Catalog Service supports catalog browsing and book copy selection in UC-01.
+- The Reservation Service supports the reservation scenarios and the reservation interactions in Lab 3.
+- The Notification Service supports the confirmation action in the Lab 4 activity diagram. It is an architectural responsibility added in this component model.
+- The Loan Service is mapped to the Loan entity and the loan management responsibility of the Librarian. No separate loan sequence scenario is defined in the reviewed reservation models.
+- The Authentication and Authorization Service supports NFR-03 and NFR-04 from Lab 2.
 
-## 7. Consistency with Previous Models
+## 8. Acceptance Criteria
 
-The architecture must remain consistent with:
-- The ER data model from Lab 1.
-- The use case and reservation scenarios from Lab 2.
-- The interaction sequences from Lab 3.
-- The reservation business process from Lab 4.
+The architecture is accepted when all components have defined responsibilities, dependencies have named interfaces or contracts, security requirements are assigned to a component, external communication crosses the system boundary through ports, and component responsibilities are traceable to the project models.
 
-## 8. Modeling Notation
+## 9. Modeling Notation
 
-The architecture will be represented using a UML Component Diagram in Mermaid declarative syntax.
-
-The diagram will show component responsibilities, provided and required interfaces, dependencies, external integration, and the system boundary.
-
+The architecture is represented as a UML Component Diagram using Mermaid. The diagram shows layers, component dependencies, interface contracts, system boundary, and external ports.
