@@ -6,16 +6,22 @@ This project describes the software architecture of the Library Reservation Syst
 
 ## Purpose
 
-The purpose is to identify the main system components, their interfaces, dependencies, and interactions with external services.
+The purpose is to identify the main system components, their responsibilities, interfaces, dependencies, and interactions with external services.
 
 ## System Architecture
 
-The model includes the user interface, API, backend services, data access layer, database, and external integrations.
+The architecture is organized into four layers:
+
+- Presentation Layer
+- API and Security Layer
+- Business Layer
+- Data Layer
 
 ## Main Components
 
-- Reader UI
+- User Interface
 - API / Backend
+- Authentication and Authorization Service
 - Catalog Service
 - Reservation Service
 - Loan Service
@@ -24,14 +30,19 @@ The model includes the user interface, API, backend services, data access layer,
 - Library Database
 - External Email Provider
 
+## External Integration
+
+The system uses an external Email Provider for sending reservation confirmation messages through SMTP.
+
 ## Project Structure
 
 - `model/` — component diagram source and rendered image.
 - `audit/` — architecture consistency audit.
 - `ai/` — AI usage log.
+- `adr/` — architecture decision records.
 - `spec.md` — system architecture specification.
 - `DEFENSE.md` — project defense documentation.
 
 ## Modeling Tool
 
-Mermaid flowchart syntax.
+The component diagram is created using Mermaid flowchart syntax.
