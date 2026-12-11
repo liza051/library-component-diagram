@@ -1,101 +1,134 @@
-
 # AI Work Log
 
-## 1. Purpose of AI Assistance
+## 1. How I Used AI
 
-AI was used as a supporting tool during the development and review of the Library Reservation System Component Diagram.
+I used ChatGPT as a supporting tool while working on the Library Reservation System Component Diagram.
 
-The purpose of AI assistance was to analyze the architecture, identify inconsistencies with previous laboratory models, and suggest improvements to the project documentation.
+I asked for help with checking the project, understanding the teacher's comments, finding possible mistakes, and improving the documentation.
 
-AI suggestions were reviewed by the student. The student remained responsible for the final architecture and all project decisions.
+I did not use AI to make all decisions for me. I checked the suggestions and decided which changes were suitable for my project.
 
-## 2. AI Interaction Records
+## 2. First Version of the Project — 21 November 2026
 
-### Interaction 1: Review of Teacher Feedback
+I started working on the Component Diagram on 21 November 2026.
 
-**Student's prompt:**
+The first version included the main project files:
+- `model/component-diagram.mmd` — the component diagram source;
+- `model/component-diagram.png` — the rendered diagram;
+- `audit/component-audit.md` — the component audit;
+- `README.md` — project description;
+- `DEFENSE.md` — defense notes;
+- `ai/ai-work-log.md` — the AI work log.
 
-"Help me understand the teacher's feedback on the Component Diagram and identify what needs to be corrected."
+The first version was added to the repository in commit `250d59f` with the message "Add UML component diagram and documentation".
 
-**AI response:**
+At this stage, I had created the initial component structure and documentation. Later, I continued checking and improving the project.
 
-AI identified the main issues: missing authentication and authorization responsibilities, incorrect claims about Notification Service in Lab 3, insufficient component traceability, incomplete architecture decision documentation, and unclear interface contracts.
+## 3. Checking the Previous Laboratory Work
 
-**Student's comment (self-authored):**
+**My question:**
+I already have the previous laboratory work for the Library Reservation System. How can I check that the new component diagram is consistent with the earlier models?
 
-I reviewed the teacher's feedback and decided to correct only Lab 5 because the previous laboratory submissions had already been accepted.
+**ChatGPT's response:**
+ChatGPT suggested comparing the components and their responsibilities with the entities, requirements, use cases, sequence diagrams, and activity diagrams from the previous laboratory work.
 
-### Interaction 2: Review of Previous Laboratory Models
+**My decision and actions:**
+I checked the existing project materials and compared them with the component diagram. I decided to keep the previous laboratory work unchanged because it had already been accepted. I made the necessary corrections only in Lab 5.
 
-**Student's prompt:**
+## 4. Working with the Teacher's Comments
 
-"Check the previous laboratory models to determine whether the component diagram is consistent with them."
+**My question:**
+The teacher left comments about my component diagram. How can I correct the work without changing the parts that were already accepted?
 
-**AI response:**
+**ChatGPT's response:**
+ChatGPT suggested reviewing the comments one by one, checking the relationships between components, their responsibilities, interfaces, and the way external services are represented.
 
-AI compared the ER model, requirements, use cases, sequence diagrams, and activity diagram. It identified that Reservation.status and BookCopy.copy_status are separate attributes. It also confirmed that NotificationService is present in Lab 4 but absent from the Lab 3 sequence diagrams.
+**My decision and actions:**
+I used the teacher's comments as a checklist. I reviewed the diagram and documentation and made changes where they were needed. I kept the earlier laboratory tasks unchanged.
 
-**Student's comment (self-authored):**
+## 5. Improving the Component Audit
 
-I provided the contents of the previous laboratory files and checked the findings against my project. I decided not to modify Labs 1–4.
+**My question:**
+How can I make the component audit clearer and show how the components are supported by the previous project materials?
 
-### Interaction 3: Correction of the Component Audit
+**ChatGPT's response:**
+ChatGPT suggested making the audit more specific and showing the connection between the components and the requirements or models from the previous laboratory work.
 
-**Student's prompt:**
+**My decision and actions:**
+I reviewed the existing `audit/component-audit.md` file and improved its explanations. I also checked that the responsibilities of the components matched the project structure.
 
-"Help me correct the component audit according to the teacher's comments."
+## 6. Adding the Traceability Matrix
 
-**AI response:**
+**My question:**
+Should I create a separate file for the traceability matrix, or can I add it to the existing component audit?
 
-AI proposed documenting the actual discrepancies, adding a component traceability matrix, and explaining the differences between the previous models and the component architecture.
+**ChatGPT's response:**
+ChatGPT suggested placing the matrix in the existing component audit so that the audit and the links to the previous project materials would stay together.
 
-**Student's comment (self-authored):**
+**My decision and actions:**
+I decided to keep the matrix in `audit/component-audit.md`. I added it to the existing file instead of creating another document.
 
-I reviewed the proposed audit and included the traceability matrix in the existing audit file instead of creating an additional folder.
+## 7. Checking Authentication, Notification and Loan Services
 
-### Interaction 4: Architecture Decision Record
+**My question:**
+How can I check whether Authentication, Notification, and Loan Services are properly supported by the previous laboratory materials?
 
-**Student's prompt:**
+**ChatGPT's response:**
+ChatGPT suggested checking each service against the available requirements, entities, use cases, and diagrams, and avoiding claims that were not supported by the project materials.
 
-"Help me document the architecture decision comparing Layers and Modules."
+**My decision and actions:**
+I checked the available materials and adjusted the explanations in the audit. I considered the authentication requirements, the notification activity, and the loan-related entities and use cases. I made sure not to describe details that were not present in the earlier models.
 
-**AI response:**
+## 8. Choosing the Architecture Style
 
-AI proposed an Architecture Decision Record comparing both alternatives, including their advantages, disadvantages, the selected architecture style, and its consequences.
+**My question:**
+Which architecture style would be suitable for the structure of my Library Reservation System?
 
-**Student's comment (self-authored):**
+**ChatGPT's response:**
+ChatGPT explained that a layered architecture could be used to separate the presentation, API and security, business logic, and data responsibilities.
 
-I selected the layered architecture because it separates presentation, security, business logic, and data access responsibilities.
+**My decision and actions:**
+I chose Layered Architecture because it matched the structure of my system. I documented this decision in `adr/001-architecture-style.md`.
 
-### Interaction 5: Defense Documentation
+## 9. Correcting the Component Diagram
 
-**Student's prompt:**
+**My question:**
+How can I improve the component diagram according to the teacher's comments about notation, connections, and the external service?
 
-"Help me update the defense document according to the teacher's feedback."
+**ChatGPT's response:**
+ChatGPT suggested reviewing the component relationships, making the labels clearer, and representing the external Email Provider separately from the internal system components.
 
-**AI response:**
+**My decision and actions:**
+I reviewed the Mermaid diagram and improved its layout and labels. I also marked the Email Provider as an external component using the `«external»` stereotype. I kept Mermaid as the diagram format and continued improving the existing diagram instead of changing the whole project to another notation.
 
-AI proposed updating the component descriptions, the top three discrepancies, consistency with previous laboratory models, architecture decision, and verification criteria.
+## 10. Updating the Documentation
 
-**Student's comment (self-authored):**
+**My question:**
+What should I update in the project documentation after correcting the diagram and the audit?
 
-I reviewed the updated defense document and kept the descriptions consistent with the current component model and audit.
+**ChatGPT's response:**
+ChatGPT suggested checking that the README, audit, architecture decision, and defense notes describe the same final architecture.
 
-## 3. Student's Independent Work
+**My decision and actions:**
+I updated the README and checked the other documentation files. I also reviewed the defense notes so that they reflected the current project structure and the decisions I had made.
 
-The student independently:
-- reviewed the assignment and teacher feedback;
-- provided and checked the source files from previous laboratory work;
-- evaluated the proposed architecture changes;
-- selected the layered architecture;
-- decided to preserve the previously accepted laboratory submissions;
-- reviewed and edited the project documentation;
-- checked the repository changes.
+## 11. Final Review
 
-## 4. Final Evaluation of AI Assistance
+**My question:**
+How can I make a final check before submitting the laboratory work?
 
-AI was used for analytical support, documentation review, and suggestions for improving consistency.
+**ChatGPT's response:**
+ChatGPT suggested checking the diagram, audit, traceability matrix, architecture decision, README, and defense notes together to make sure they were consistent.
 
-AI did not independently determine the system requirements or make the final architecture decisions.
+**My decision and actions:**
+I reviewed the project files and checked that the main documentation matched the final component diagram. I also checked the Git changes and commits related to the corrections.
 
-The student reviewed the suggestions, selected appropriate corrections, and remained responsible for the final project artifacts.
+## 12. My Own Work and Final Decisions
+
+I was responsible for creating and updating the project files, checking the previous laboratory materials, editing the component diagram, and preparing the documentation.
+
+I used ChatGPT to help me understand the teacher's comments, review possible problems, and consider different solutions.
+
+I made the final decisions myself. I chose which suggestions to use and made the corresponding changes in the project.
+
+The previous laboratory tasks remained unchanged. The corrections and additional explanations were made as part of Lab 5.

@@ -1,99 +1,41 @@
-
 # Defense — Library Reservation System Component Diagram
 
-## 1. Intent and Acceptance Criteria
+## 1. Purpose and Acceptance Criteria
 
-The purpose of this laboratory work is to describe the software architecture of the Library Reservation System using a UML Component Diagram.
+I created a layered component diagram for the Library Reservation System. It shows four layers, component responsibilities, dependencies, security, database access, and external email integration.
 
-The diagram represents the system components, their responsibilities, interfaces, dependencies, system boundary, and external integrations.
+## 2. Main Architecture
 
-The model is accepted when:
+The diagram contains four layers:
+- **Presentation:** User Interface.
+- **API and Security:** API / Backend, Authentication and Authorization Service.
+- **Business:** Catalog, Reservation, Loan, and Notification Services.
+- **Data:** Data Access Layer and Library Database.
 
-- All main components have clearly defined responsibilities.
-- Component dependencies are labeled with interface contracts.
-- Security responsibilities from NFR-03 and NFR-04 are represented.
-- Incoming HTTPS and outgoing SMTP communication are shown at the system boundary.
-- The external Email Provider is marked with the <<external>> stereotype.
-- Components are traceable to the previous laboratory models.
-- The diagram is consistent with the specification, audit, and architecture decision record.
-
-## 2. Main Components
-
-The component diagram contains four architectural layers:
-
-### Presentation Layer
-- **User Interface** — provides interaction for Readers and Librarians.
-
-### API and Security Layer
-- **API / Backend** — receives requests and routes them to business services.
-- **Authentication and Authorization Service** — verifies user authentication and checks whether the user has the required role.
-
-### Business Layer
-- **Catalog Service** — provides book, author, category, and physical copy information.
-- **Reservation Service** — checks copy availability, creates reservations, and coordinates copy status updates.
-- **Loan Service** — represents loan and return management responsibilities.
-- **Notification Service** — initiates reservation confirmation delivery.
-
-### Data Layer
-- **Data Access Layer** — provides controlled access to stored information.
-- **Library Database** — stores the system's library data.
-
-The Notification Service communicates with the external Email Provider through the SMTP delivery contract.
+The Notification Service sends confirmation requests to the external Email Provider through SMTP.
 
 ## 3. Top-3 Discrepancies and Resolutions
 
-1. **Missing security responsibility:** Lab 2 defines NFR-03 and NFR-04, but the original component diagram did not contain an authentication and authorization component. Authentication and Authorization Service was added and connected to the API / Backend and Data Access Layer.
+| Discrepancy | Evidence → Resolution | Commit |
+|---|---|---|
+| Authentication data is not defined in the ER model. | Reader and Librarian entities have no credential or role attributes → I added the Authentication and Authorization Service and documented the data-model limitation. | `2ab7ed9`, `e14f158` |
+| Notification is absent from Lab 3 sequence diagrams. | Lab 4 activity diagram includes a confirmation action → I traced Notification Service to Lab 4, not to Lab 3. | `2ab7ed9`, `e14f158` |
+| Loan behavior has limited traceability. | The ER model contains Loan and Lab 2 includes borrowing and return use cases → I mapped these responsibilities to Loan Service and documented the need for detailed behavioral modeling. | `2ab7ed9`, `e14f158` |
 
-2. **Notification is absent from Lab 3 sequence diagrams:** Lab 3 does not include NotificationService as a participant, while Lab 4 activity diagram describes sending a confirmation message. The component architecture includes Notification Service based on Lab 4 and explicitly documents this difference. The previous sequence diagrams remain unchanged.
+## 4. Architecture Decision
 
-3. **Reservation and BookCopy statuses were not distinguished:** Lab 3 creates a Reservation with status Active, while Lab 4 updates the BookCopy status to reserved. The architecture now distinguishes Reservation.status from BookCopy.copy_status and assigns their coordination to Reservation Service.
+I chose Layered Architecture to separate presentation, API and security, business logic, and data access. The decision and alternatives are documented in `adr/001-architecture-style.md`.
 
-## 4. Consistency with Previous Laboratory Work
+## 5. Verification
 
-- **Lab 1 — ER Data Model:** the database stores Reader, Author, Category, Book, BookCopy, Reservation, Loan, and Librarian entities.
-- **Lab 2 — Requirements and Use Cases:** Reservation Service supports UC-01. Authentication and Authorization Service addresses NFR-03 and NFR-04.
-- **Lab 3 — Sequence Diagrams:** Reservation Service represents the interactions for checking availability and creating an active reservation. Notification Service is not shown in these sequence diagrams.
-- **Lab 4 — Activity Diagram:** Reservation Service coordinates reservation creation and BookCopy status updates. Notification Service handles confirmation delivery.
+I opened the exported PNG and inspected the Mermaid diagram in VS Code. I checked the visibility of all four layers, component names, connections, and the external Email Provider. I also ran `git diff --check` after documentation changes to check for whitespace errors.
 
-Loan Service is mapped to the Loan entity and its relationships in the ER model. A separate loan workflow is not included in the reviewed reservation scenarios.
+## 6. Artifacts and Commit References
 
-The component traceability matrix is documented in `audit/component-audit.md`.
+The project includes the diagram source and PNG, `spec.md`, `audit/component-audit.md`, the ADR, `README.md`, and this defense document.
 
-## 5. Key Architecture Decision
-
-The selected architecture style is Layered Architecture (Layers).
-
-The system is divided into Presentation, API and Security, Business, and Data layers.
-
-This approach separates responsibilities and makes component dependencies easier to understand.
-
-The alternatives, advantages, disadvantages, and consequences are documented in `adr/001-architecture-style.md`.
-
-## 6. Verification
-
-The following project artifacts are used to verify the result:
-
-- `model/component-diagram.mmd` — component diagram source.
-- `model/component-diagram.png` — rendered component diagram.
-- `spec.md` — architecture specification.
-- `audit/component-audit.md` — consistency audit and traceability matrix.
-- `adr/001-architecture-style.md` — architecture decision record.
-- `DEFENSE.md` — defense description and acceptance criteria.
-
-The final diagram must be checked for readable layout, labeled dependency contracts, correct system boundary, and external integration.
-
-## 7. Final Result
-
-The UML Component Diagram describes the main architectural structure of the Library Reservation System.
-
-The architecture assigns responsibilities for reservation processing, security, data access, loan management, and notification delivery.
-
-The specification, audit, traceability matrix, and architecture decision record document the design choices and differences found during comparison with Labs 1–4.
-
-## Commit References
-
-1. Missing authentication and authorization responsibility: `2ab7ed9` — Update layered component architecture and ADR.
-2. Notification gap in Lab 3 and correction of the component audit: `b3dc561` — Correct component audit and add traceability matrix.
-3. Separation of Reservation status and BookCopy status: `b3dc561` — Correct component audit and add traceability matrix.
-4. Architecture decision and updated specification: `2ab7ed9`.
-5. AI prompts and review decisions: `09eba27` — Document AI prompts and review decisions.
+- `2ab7ed9` — updated the specification and layered component diagram, including the separate Reservation and BookCopy statuses.
+- `b3dc561` — added the initial audit corrections and traceability matrix.
+- `245b601` — improved diagram notation and layout.
+- `e14f158` — corrected audit findings and component traceability.
+- `bdd48f1` — updated the README.
