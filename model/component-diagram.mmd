@@ -1,11 +1,8 @@
-
 flowchart TB
     READER["Reader / Librarian"]
 
     subgraph SYSTEM["LIBRARY RESERVATION SYSTEM"]
         direction TB
-
-        HTTP_IN(("HTTPS Input Port"))
 
         subgraph PRESENTATION["PRESENTATION LAYER"]
             direction LR
@@ -14,6 +11,7 @@ flowchart TB
 
         subgraph API_SECURITY["API AND SECURITY LAYER"]
             direction LR
+            HTTP_IN(("HTTPS Input Port"))
             API["API / Backend"]
             AUTH["Authentication and Authorization Service"]
         end
@@ -24,6 +22,7 @@ flowchart TB
             RESERVATION["Reservation Service"]
             LOAN["Loan Service"]
             NOTIFICATION["Notification Service"]
+            SMTP_OUT(("SMTP Output Port"))
         end
 
         subgraph DATA["DATA LAYER"]
@@ -32,31 +31,31 @@ flowchart TB
             DB[("Library Database")]
         end
 
-        SMTP_OUT(("SMTP Output Port"))
+        UI -->|"HTTPS request"| HTTP_IN
+        HTTP_IN --> API
 
-        HTTP_IN -->|"HTTPS request contract"| UI
-        UI -->|"requires: REST API"| API
+        UI -.->|"requires: REST API"| API
 
-        API -->|"requires: Authentication API"| AUTH
-        API -->|"requires: Catalog API"| CATALOG
-        API -->|"requires: Reservation API"| RESERVATION
-        API -->|"requires: Loan API"| LOAN
+        API -.->|"requires: Authentication API"| AUTH
+        API -.->|"requires: Catalog API"| CATALOG
+        API -.->|"requires: Reservation API"| RESERVATION
+        API -.->|"requires: Loan API"| LOAN
 
-        AUTH -->|"requires: Data Access Interface"| DAO
-        CATALOG -->|"requires: Data Access Interface"| DAO
-        RESERVATION -->|"requires: Data Access Interface"| DAO
-        LOAN -->|"requires: Data Access Interface"| DAO
+        AUTH -.->|"requires: Data Access Interface"| DAO
+        CATALOG -.->|"requires: Data Access Interface"| DAO
+        RESERVATION -.->|"requires: Data Access Interface"| DAO
+        LOAN -.->|"requires: Data Access Interface"| DAO
 
-        RESERVATION -->|"requires: Catalog API"| CATALOG
-        RESERVATION -->|"requires: Notification API"| NOTIFICATION
+        RESERVATION -.->|"requires: Catalog API"| CATALOG
+        RESERVATION -.->|"requires: Notification API"| NOTIFICATION
 
-        DAO -->|"requires: SQL Database Interface"| DB
-        NOTIFICATION -->|"requires: SMTP delivery contract"| SMTP_OUT
+        DAO -.->|"requires: SQL Database Interface"| DB
+        NOTIFICATION -->|"SMTP delivery"| SMTP_OUT
     end
 
-    EMAIL["<<external>> Email Provider"]
+    EMAIL["«external» Email Provider"]
 
-    READER -->|"HTTPS access"| HTTP_IN
+    READER --> UI
     SMTP_OUT -->|"SMTP protocol"| EMAIL
 
     classDef component fill:#e8f0fe,stroke:#3367d6,color:#202124,stroke-width:1.5px
