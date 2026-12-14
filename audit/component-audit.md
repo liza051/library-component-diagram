@@ -101,7 +101,7 @@ The main dependencies are:
 - API / Backend → Catalog Service: Catalog API.
 - API / Backend → Reservation Service: Reservation API.
 - API / Backend → Loan Service: Loan API.
-- Authentication and Authorization Service → Data Access Layer: Data Access Interface.
+- - Credential and role persistence is not represented because the current ER model does not define their storage.
 - Catalog Service → Data Access Layer: Data Access Interface.
 - Reservation Service → Catalog Service: Catalog API.
 - Reservation Service → Data Access Layer: Data Access Interface.
@@ -112,7 +112,7 @@ The main dependencies are:
 
 The system boundary contains internal components. HTTPS is used for incoming requests, and SMTP is used for outgoing email delivery.
 
-The Email Provider is an external system and is marked with the «external» stereotype.
+The Email Provider is represented as an external system outside the system boundary.
 
 ## 6. Architecture Gaps and Scope
 
