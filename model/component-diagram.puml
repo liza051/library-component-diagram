@@ -1,0 +1,87 @@
+
+@startuml LibraryReservationSystem
+
+top to bottom direction
+
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam nodesep 35
+skinparam ranksep 45
+
+actor Reader
+actor Librarian
+cloud "External Email Provider" as EMAIL
+
+component "Library Reservation System" as SYS {
+
+  portin "HTTPS Input Port" as HTTPS_IN
+  portout "SMTP Output Port" as SMTP_OUT
+
+  package "Presentation Layer" {
+    component "User Interface" as UI
+  }
+
+  package "API and Security Layer" {
+    component "API / Backend" as API
+    component "Authentication and\nAuthorization Service" as AUTH
+  }
+
+  package "Business Layer" {
+    component "Catalog Service" as CATALOG
+    component "Reservation Service" as RESERVATION
+    component "Loan Service" as LOAN
+    component "Notification Service" as NOTIFICATION
+  }
+
+  package "Data Layer" {
+    component "Data Access Layer" as DAL
+    database "Library Database" as DB
+  }
+
+  () "REST API" as REST
+  interface "Authentication API" as AUTH_API
+  interface "Catalog API" as CATALOG_API
+  interface "Reservation API" as RES_API
+  interface "Loan API" as LOAN_API
+  () "Notification API" as NOTIF_API
+  interface "Data Access Interface" as DATA_API
+  interface "SQL Database Interface" as SQL_API
+
+  HTTPS_IN --> API : incoming requests
+  UI ..> REST
+  REST -- API
+
+  API ..> AUTH_API
+  AUTH -- AUTH_API
+
+  API ..> CATALOG_API
+  CATALOG -- CATALOG_API
+
+  API ..> RES_API
+  RESERVATION -- RES_API
+
+  API ..> LOAN_API
+  LOAN -- LOAN_API
+
+  RESERVATION ..> CATALOG
+  RESERVATION ..> NOTIF_API
+  NOTIFICATION -- NOTIF_API
+
+  CATALOG ..> DATA_API
+  RESERVATION ..> DATA_API
+  LOAN ..> DATA_API
+  DAL -- DATA_API
+
+  DAL ..> SQL_API
+  SQL_API -- DB
+
+  NOTIFICATION --> SMTP_OUT : outgoing email
+}
+
+Reader --> HTTPS_IN
+Librarian --> HTTPS_IN
+SMTP_OUT --> EMAIL : SMTP
+
+@enduml

@@ -64,7 +64,8 @@ The architecture makes dependencies explicit and supports the requirements for s
 
 The decision is reflected in:
 
-- `model/component-diagram.mmd`
+- `model/component-diagram.puml`
+- `model/component-diagram.png`
 - `spec.md`
 - `audit/component-audit.md`
 

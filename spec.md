@@ -41,6 +41,7 @@ Before accessing personal reservation or loan information, the system verifies t
 Librarian management functions are available only to authenticated users with the `Librarian` role.
 
 After a successful reservation, the Reservation Service requests the Notification Service to send a confirmation message. The Reader does not need to reply.
+The current ER model does not define credential storage, password data, or a separate role-assignment mechanism. Therefore, the source of credentials and role information is outside the scope of the current data model and must be specified at implementation level.
 
 ## 4. Interfaces and External Ports
 
@@ -54,6 +55,7 @@ After a successful reservation, the Reservation Service requests the Notificatio
 - **Data Access Interface:** Connects business services to the Data Access Layer.
 - **SQL Database Interface:** Connects the Data Access Layer to the Library Database.
 - **SMTP Output Port:** Sends email requests to the external Email Provider.
+Provided interfaces are represented using lollipop notation. Required interfaces are represented using socket notation. Ports are shown as small squares on the system boundary. The HTTPS Input Port delegates incoming requests to the API / Backend. The SMTP Output Port delegates outgoing email communication from the Notification Service to the external Email Provider.
 
 ## 5. External Integration
 
@@ -82,4 +84,8 @@ The architecture is accepted when all components have defined responsibilities, 
 
 ## 9. Modeling Notation
 
-The architecture is represented as a UML Component Diagram using Mermaid. The diagram shows layers, component dependencies, interface contracts, system boundary, and external ports.
+The architecture is represented as a UML Component Diagram using PlantUML component notation.
+
+The source file is maintained as text in model/component-diagram.puml. The rendered diagram is stored as model/component-diagram.png.
+
+The diagram uses UML components, provided and required interfaces, ports, and dependency relationships. Lollipop and socket notation represent provided and required interfaces respectively.
