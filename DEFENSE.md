@@ -28,7 +28,7 @@ I chose Layered Architecture to separate presentation, API and security, busines
 
 ## 5. Verification
 
-I opened the exported PNG and inspected the Mermaid diagram in VS Code. I checked the visibility of all four layers, component names, connections, and the external Email Provider. I also ran `git diff --check` after documentation changes to check for whitespace errors.
+I generated the component diagram using PlantUML and exported it as PNG. I checked the four architectural layers, component names, interfaces, dependencies, and the external Email Provider. I also ran `git diff --check` after documentation changes to check for whitespace errors.
 
 ## 6. Artifacts and Commit References
 

@@ -132,3 +132,86 @@ I used ChatGPT to help me understand the teacher's comments, review possible pro
 I made the final decisions myself. I chose which suggestions to use and made the corresponding changes in the project.
 
 The previous laboratory tasks remained unchanged. The corrections and additional explanations were made as part of Lab 5.
+## 2026-12-14 — Component Diagram Conversion and Documentation Updates
+
+### 1. Initial Problem
+
+The teacher reviewed the Library Reservation System component diagram and identified several issues that needed to be addressed:
+
+- The diagram used Mermaid flowchart notation instead of a proper UML Component Diagram.
+- Provided and required interfaces were not represented clearly.
+- System boundary ports and delegation connections needed improvement.
+- The documentation still referred to Mermaid as the modeling notation.
+- The diagram needed to show the communication between internal components and the external Email Provider more clearly.
+
+### 2. Work Completed
+
+**Step 1 — Reviewed the teacher's feedback**
+
+I reviewed the teacher's comments and identified the changes required for the component diagram and project documentation.
+
+**Step 2 — Converted the diagram to PlantUML**
+
+- Created a new source file: `model/component-diagram.puml`.
+- Recreated the architecture using PlantUML component notation.
+- Preserved the four architectural layers: Presentation, API and Security, Business, and Data.
+- Added the system components, including User Interface, API / Backend, Authentication and Authorization Service, Catalog Service, Reservation Service, Loan Service, Notification Service, Data Access Layer, and Library Database.
+- Added interface representations and connections between components.
+- Added HTTPS Input Port and SMTP Output Port.
+- Connected the HTTPS Input Port to the API / Backend.
+- Connected the Notification Service through the SMTP Output Port to the external Email Provider.
+
+**Step 3 — Generated the diagram image**
+
+- Used the PlantUML online editor to render the new diagram.
+- Exported the result as `model/component-diagram.png`.
+- Saved the generated image in the project's `model` directory.
+
+**Step 4 — Updated project documentation**
+
+Updated the following files:
+
+- `spec.md` — clarified the modeling notation, interface notation, ports, delegation, and the fact that credential storage and role assignment are outside the scope of the current ER model.
+- `README.md` — changed the modeling tool description from Mermaid to PlantUML and added the new source and image paths.
+- `adr/001-architecture-style.md` — updated the diagram file references.
+- `DEFENSE.md` — updated the explanation of diagram generation and verification.
+
+**Step 5 — Checked the changes**
+
+- Searched the repository for references to the old Mermaid diagram.
+- Identified historical Mermaid references in the AI work log and preserved them as part of the previous work history.
+- Added the changed documentation files, PlantUML source, and PNG image to Git staging.
+- Ran `git diff --cached --check`; no whitespace errors were reported.
+
+### 3. AI Assistance
+
+ChatGPT was used as an assistant during this work to:
+
+- Interpret the teacher's feedback.
+- Help translate the requirements into PlantUML diagram changes.
+- Suggest component, interface, and port connections.
+- Help update the project documentation.
+- Review the consistency of file references and the staged Git changes.
+
+The user worked with the repository in VS Code and Git Bash, applied the proposed changes, generated the diagram image, and checked the resulting files and Git status.
+
+### 4. Prompts and Interaction Summary
+
+The following topics were discussed with ChatGPT during this work:
+
+- Converting the existing Mermaid component diagram to PlantUML.
+- Correcting the UML component diagram according to the teacher's comments.
+- Adding provided and required interfaces and system boundary ports.
+- Correcting the HTTPS and SMTP delegation connections.
+- Updating the specification, README, ADR, and defense documentation.
+- Checking for outdated references to the previous diagram format.
+
+*Note: This section summarizes the topics discussed. It is not presented as a verbatim transcript of the original prompts.*
+- "Help me correct the component audit according to the teacher's comments."
+- Updated `DEFENSE.md` with the PlantUML diagram generation and verification process.
+
+### 5. Current Result
+
+The new PlantUML source and rendered PNG are present in the `model` directory. The related documentation has been updated and the changes have been staged in Git.
+
+The commit and push of these changes have not yet been verified.

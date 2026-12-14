@@ -43,6 +43,11 @@ The system uses an external Email Provider for sending reservation confirmation 
 - `spec.md` — system architecture specification.
 - `DEFENSE.md` — project defense documentation.
 
+
 ## Modeling Tool
 
-The component diagram is created using Mermaid flowchart syntax.
+The component diagram is created using PlantUML component diagram notation.
+
+The source file is `model/component-diagram.puml`, and the rendered diagram is `model/component-diagram.png`.
+
+The diagram uses UML components, provided and required interfaces, ports, and dependency relationships.
